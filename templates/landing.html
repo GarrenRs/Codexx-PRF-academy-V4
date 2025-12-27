@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Codexx Portfolio Dashboard - Professional portfolio management system with advanced dashboard, client management, and analytics. Create and manage your professional portfolio effortlessly.">
+    <meta name="keywords" content="portfolio dashboard, portfolio management, professional portfolio, client management, portfolio analytics, web portfolio, portfolio builder, Codexx">
+    <meta property="og:title" content="Codexx - Professional Portfolio Dashboard System">
+    <meta property="og:description" content="Complete portfolio management system with advanced dashboard and client management tools">
+    <meta property="og:type" content="website">
+    
+    <title>Codexx - Professional Portfolio Dashboard & Management System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #D4AF37;
+            --primary-light: #F4D03F;
+            --primary-dark: #B8941F;
+            --accent: #1a1a1a;
+            --light-bg: #0a0a0a;
+            --white: #ffffff;
+            --text-dark: #ffffff;
+            --text-light: #cccccc;
+            --text-muted: #888888;
+            --border: rgba(212, 175, 55, 0.3);
+            --gradient: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #B8941F 100%);
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        html[lang="ar"], html[lang="ar"] body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            direction: rtl;
+        }
+
+        html[lang="ar"] .en {
+            display: none !important;
+        }
+
+        html:not([lang="ar"]) .ar {
+            display: none !important;
+        }
+
+        /* Navbar */
+        .navbar-landing {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--primary-dark) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .brand-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            opacity: 0.9;
+            display: block;
+            line-height: 1.2;
+        }
+
+        html[lang="ar"] .navbar-brand {
+            flex-direction: row-reverse;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        html[lang="ar"] .nav-link {
+            margin: 0 0.5rem;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-dark) !important;
+        }
+
+        .navbar-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        html[lang="ar"] .navbar-nav {
+            flex-direction: row-reverse;
+        }
+
+        .lang-toggle {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+
+        .lang-toggle:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-secondary {
+            color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        html[lang="ar"] .hero h1 {
+            font-size: 2.8rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 13px 35px;
+            background: white;
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        html[lang="ar"] .cta-button {
+            margin-right: 0;
+            margin-left: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .cta-button-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button-outline:hover {
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        html[lang="ar"] .section-title {
+            font-size: 2rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        html[lang="ar"] .feature-card {
+            border-left: none;
+            border-right: 4px solid var(--primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Tech Stack */
+        .tech-badge {
+            background: var(--light-bg);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            border: 1px solid var(--border);
+            display: inline-block;
+            margin: 0.4rem;
+        }
+
+        /* Stats */
+        .stats-row {
+            background: var(--light-bg);
+            border-radius: 10px;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            margin-top: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            background: var(--light-bg);
+            border-radius: 10px;
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+
+        .demo-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .credentials-box {
+            background: #1a202c;
+            color: #68d391;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            border: 1px solid #2d3748;
+        }
+
+        .credentials-box strong {
+            color: #fff;
+        }
+
+        /* Portfolio Preview */
+        .portfolio-preview {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 2rem 0;
+        }
+
+        .preview-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* Form */
+        .form-control {
+            border: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: white;
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 85, 104, 0.1);
+        }
+
+        .form-label {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-submit {
+            background: var(--gradient);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* CTA Section */
+        .cta-final {
+            background: var(--gradient);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .cta-final h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        /* Alert */
+        .alert {
+            border-radius: 8px;
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+        }
+
+        .alert-info {
+            background: #e6f3ff;
+            border-color: #b3d9ff;
+            color: #004d99;
+        }
+
+        .alert-success {
+            background: #e6f7f5;
+            border-color: #b3e5e1;
+            color: #0d5a57;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--accent);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .cta-button {
+                display: block;
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+            html[lang="ar"] .cta-button {
+                margin-left: 0;
+            }
+            .preview-iframe {
+                height: 400px;
+            }
+            .navbar-brand {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-landing navbar-expand-lg">
+        <div class="container-lg">
+            <a class="navbar-brand" href="#">
+                <span>
+                    <span class="en">Codexx</span>
+                    <span class="ar">كوديكس</span>
+                    <span class="brand-tagline en">Creator & Developer</span>
+                    <span class="brand-tagline ar">المنشئ والمطور</span>
+                </span>
+                <i class="fas fa-chart-line"></i>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link en" href="#features">Features</a><a class="nav-link ar" href="#features">الميزات</a></li>
+                    <li class="nav-item"><a class="nav-link en" href="#demo">Demo</a><a class="nav-link ar" href="#demo">تجربة</a></li>
+                    <li class="nav-item"><a class="nav-link en" href="#preview">Portfolio</a><a class="nav-link ar" href="#preview">المحفظة</a></li>
+                    <li class="nav-item"><a class="nav-link en" href="#contact">Contact</a><a class="nav-link ar" href="#contact">تواصل</a></li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('dashboard_login') }}" class="nav-link btn btn-outline-secondary btn-sm en">Login</a>
+                        <a href="{{ url_for('dashboard_login') }}" class="nav-link btn btn-outline-secondary btn-sm ar">دخول</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="lang-toggle" onclick="toggleLanguage()"><i class="fas fa-globe"></i> <span class="en">العربية</span><span class="ar">English</span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: var(--gold-gradient); color: #000;">
+        <div class="container-lg">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="en" style="color: #000;">Professional Portfolio Platform</h1>
+                    <h1 class="ar" style="color: #000;">منصة المحفظة الاحترافية</h1>
+                    
+                    <p class="en" style="color: #000;">Empower your career with Codexx. Create, manage, and showcase your professional journey with precision and style.</p>
+                    <p class="ar" style="color: #000;">عزز مسيرتك المهنية مع كوديكس. أنشئ، وأدر، واعرض رحلتك المهنية بدقة وأناقة.</p>
+                    
+                    <div class="mt-4">
+                        <a href="{{ url_for('register') }}" class="cta-button en" style="background: #000; color: #D4AF37;">Get Started Free</a>
+                        <a href="{{ url_for('register') }}" class="cta-button ar" style="background: #000; color: #D4AF37;">ابدأ مجاناً</a>
+                        <a href="{{ url_for('dashboard_login') }}" class="cta-button cta-button-outline en" style="border-color: #000; color: #000;">Login</a>
+                        <a href="{{ url_for('dashboard_login') }}" class="cta-button cta-button-outline ar" style="border-color: #000; color: #000;">دخول</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <i class="fas fa-briefcase" style="font-size: 10rem; color: rgba(0,0,0,0.1);"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container-lg">
+            <div class="text-center mb-5">
+                <h2 class="section-title en">Powerful Features</h2>
+                <h2 class="section-title ar">ميزات قوية وفعالة</h2>
+                <p class="section-subtitle en">Everything you need to manage your professional portfolio and clients</p>
+                <p class="section-subtitle ar">كل ما تحتاجه لإدارة محفظتك الاحترافية والعملاء بسهولة واحترافية</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                        <h3 class="en">Portfolio Management</h3>
+                        <h3 class="ar">إدارة المحفظة</h3>
+                        <p class="en">Showcase your work, skills, and projects with professional templates.</p>
+                        <p class="ar">اعرض أعمالك ومهاراتك والمشاريع بقوالب احترافية وعصرية.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3 class="en">Advanced Dashboard</h3>
+                        <h3 class="ar">لوحة تحكم متقدمة</h3>
+                        <p class="en">Intuitive admin panel with real-time analytics and content management.</p>
+                        <p class="ar">لوحة إدارة سهلة الاستخدام مع تحليلات فورية وإدارة محتوى متقدمة.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <h3 class="en">Client Management</h3>
+                        <h3 class="ar">إدارة العملاء</h3>
+                        <p class="en">Track clients, projects, deadlines, and revenue in one place.</p>
+                        <p class="ar">تتبع العملاء والمشاريع والمواعيد والإيرادات في مكان واحد.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
+                        <h3 class="en">PDF & CV Export</h3>
+                        <h3 class="ar">تصدير PDF والسيرة الذاتية</h3>
+                        <p class="en">Generate professional CV and download as PDF instantly.</p>
+                        <p class="ar">إنشاء سيرة ذاتية احترافية وتحميلها بصيغة PDF فوراً.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-envelope"></i></div>
+                        <h3 class="en">Message Management</h3>
+                        <h3 class="ar">إدارة الرسائل والتواصل</h3>
+                        <p class="en">Receive and manage contact messages, convert them into leads.</p>
+                        <p class="ar">استقبل الرسائل وأدرها وحولها إلى فرص عمل جديدة.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3 class="en">Analytics & Stats</h3>
+                        <h3 class="ar">التحليلات والإحصائيات</h3>
+                        <p class="en">Track visitors, engagement metrics, and portfolio performance.</p>
+                        <p class="ar">تتبع الزوار ومقاييس التفاعل وأداء محفظتك بدقة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <p class="text-center text-muted mb-3 en">Built with Modern Technology by Codexx</p>
+                <p class="text-center text-muted mb-3 ar">مبني بتكنولوجيا حديثة من قبل كوديكس</p>
+                <div class="text-center">
+                    <span class="tech-badge"><i class="fab fa-python"></i> Flask 3.1</span>
+                    <span class="tech-badge"><i class="fab fa-bootstrap"></i> Bootstrap 5</span>
+                    <span class="tech-badge"><i class="fas fa-database"></i> PostgreSQL</span>
+                    <span class="tech-badge"><i class="fas fa-lock"></i> Secure</span>
+                    <span class="tech-badge"><i class="fas fa-mobile-alt"></i> Responsive</span>
+                    <span class="tech-badge"><i class="fas fa-bolt"></i> Fast</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="background: var(--light-bg); padding: 60px 0;">
+        <div class="container-lg">
+            <div class="stats-row">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">8+</div>
+                            <div class="stat-label en">Professional Themes</div>
+                            <div class="stat-label ar">ثيمات احترافية</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label en">Customizable</div>
+                            <div class="stat-label ar">قابل للتخصيص</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label en">Auto Backups</div>
+                            <div class="stat-label ar">نسخ احتياطي آلي</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label en">Scalable</div>
+                            <div class="stat-label ar">قابل للتوسع</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Preview Section -->
+    <section class="section" id="preview">
+        <div class="container-lg">
+            <div class="text-center mb-5">
+                <h2 class="section-title en">Portfolio Preview</h2>
+                <h2 class="section-title ar">معاينة المحفظة</h2>
+                <p class="section-subtitle en">See how your portfolio looks to visitors</p>
+                <p class="section-subtitle ar">شاهد كيف تبدو محفظتك للزوار والعملاء المحتملين</p>
+            </div>
+
+            <div class="portfolio-preview">
+                <iframe class="preview-iframe" src="{{ url_for('index') }}" title="Portfolio Preview"></iframe>
+            </div>
+
+            <div class="alert alert-info mt-3">
+                <i class="fas fa-info-circle"></i>
+                <span class="en"><strong>Note:</strong> This is a live preview of the portfolio display powered by Codexx.</span>
+                <span class="ar"><strong>ملاحظة:</strong> هذه معاينة مباشرة لعرض المحفظة المدعومة من كوديكس.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Demo Section -->
+    <section class="section demo-section" id="demo">
+        <div class="container-lg">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title en"><i class="fas fa-play-circle"></i> Try Free Demo</h2>
+                    <h2 class="section-title ar"><i class="fas fa-play-circle"></i> جرب مجاناً</h2>
+                    
+                    <p class="en">We provide a complete free demo account with full access to explore the dashboard and portfolio management features powered by Codexx.</p>
+                    <p class="ar">نوفر حساب تجريبي مجاني مع وصول كامل لاستكشاف لوحة التحكم وميزات إدارة المحفظة.</p>
+
+                    <div class="demo-box">
+                        <h5 class="en"><i class="fas fa-key"></i> Login Credentials</h5>
+                        <h5 class="ar"><i class="fas fa-key"></i> بيانات الدخول</h5>
+                        
+                        <div class="credentials-box">
+                            <div><strong>Username:</strong> demo_codexx</div>
+                            <div style="margin-top: 0.5rem;"><strong>Password:</strong> Demo_2026!</div>
+                        </div>
+
+                        <p class="text-muted mt-3 en"><i class="fas fa-info-circle"></i> Limited features for demo protection. Request a full account for unrestricted access.</p>
+                        <p class="text-muted mt-3 ar"><i class="fas fa-info-circle"></i> ميزات محدودة لحماية التجربة. اطلب حساب كامل للوصول غير المقيد.</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{{ url_for('dashboard_login') }}" class="btn btn-primary w-100">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span class="en">Access Demo Dashboard</span>
+                            <span class="ar">دخول لوحة التجربة</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="demo-box">
+                        <h5 class="en"><i class="fas fa-list-check"></i> What You Can Do</h5>
+                        <h5 class="ar"><i class="fas fa-list-check"></i> ما يمكنك فعله</h5>
+                        
+                        <ul style="list-style: none;">
+                            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border);">
+                                <i class="fas fa-check" style="color: var(--primary); margin-right: 0.7rem;"></i>
+                                <span class="en">View full portfolio display</span>
+                                <span class="ar">عرض المحفظة كاملة</span>
+                            </li>
+                            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border);">
+                                <i class="fas fa-check" style="color: var(--primary); margin-right: 0.7rem;"></i>
+                                <span class="en">Access admin dashboard</span>
+                                <span class="ar">الوصول إلى لوحة الإدارة</span>
+                            </li>
+                            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border);">
+                                <i class="fas fa-check" style="color: var(--primary); margin-right: 0.7rem;"></i>
+                                <span class="en">Explore all theme options</span>
+                                <span class="ar">استكشاف جميع الثيمات</span>
+                            </li>
+                            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border);">
+                                <i class="fas fa-check" style="color: var(--primary); margin-right: 0.7rem;"></i>
+                                <span class="en">View analytics dashboard</span>
+                                <span class="ar">عرض لوحة التحليلات</span>
+                            </li>
+                            <li style="padding: 0.8rem 0; border-bottom: 1px solid var(--border);">
+                                <i class="fas fa-check" style="color: var(--primary); margin-right: 0.7rem;"></i>
+                                <span class="en">Preview all features</span>
+                                <span class="ar">معاينة جميع الميزات</span>
+                            </li>
+                            <li style="padding: 0.8rem 0;">
+                                <i class="fas fa-times" style="color: var(--primary); margin-right: 0.7rem;"></i>
+                                <span class="text-muted en">Data modifications limited</span>
+                                <span class="text-muted ar">تعديل البيانات محدود</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Demo Account Section -->
+    <section class="section" id="contact">
+        <div class="container-lg">
+            <div class="text-center mb-5">
+                <h2 class="section-title en">Request Full Demo Account</h2>
+                <h2 class="section-title ar">اطلب حساب تجريبي كامل</h2>
+                <p class="section-subtitle en">Get unrestricted access with full data modification capabilities by Codexx</p>
+                <p class="section-subtitle ar">احصل على وصول غير محدود مع كامل إمكانيات تعديل البيانات</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <form method="POST" action="{{ url_for('contact') }}" class="demo-box">
+                        <input type="text" name="website" style="display:none;">
+                        
+                        <div class="mb-3">
+                            <label class="form-label en">Full Name</label>
+                            <label class="form-label ar">الاسم الكامل</label>
+                            <input type="text" class="form-control" name="name" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label en">Email Address</label>
+                            <label class="form-label ar">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" name="email" placeholder="your@email.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label en">Message / Request Details</label>
+                            <label class="form-label ar">الرسالة / تفاصيل الطلب</label>
+                            <textarea class="form-control" name="message" rows="4" placeholder="Tell us about your needs..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit en">Request Demo Account</button>
+                        <button type="submit" class="btn-submit ar">اطلب حسابك التجريبي</button>
+                    </form>
+
+                    <div class="alert alert-success mt-4">
+                        <i class="fas fa-lightbulb"></i>
+                        <span class="en"><strong>Tip:</strong> Include details about your use case to get a customized demo experience by Codexx.</span>
+                        <span class="ar"><strong>نصيحة:</strong> أضف تفاصيل عن احتياجاتك للحصول على تجربة مخصصة.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Language Development Section -->
+    <section style="background: var(--light-bg); padding: 60px 0;">
+        <div class="container-lg text-center">
+            <h3 class="section-title en mb-4">Platform Language Support by Codexx</h3>
+            <h3 class="section-title ar mb-4">دعم لغات المنصة</h3>
+            
+            <p class="en mb-4">
+                <strong>Current Status:</strong> The dashboard and portfolio platform are fully available in <strong>English</strong>.
+            </p>
+            <p class="ar mb-4">
+                <strong>الحالة الحالية:</strong> لوحة التحكم والمحفظة متاحة بالكامل باللغة <strong>الإنجليزية</strong>.
+            </p>
+
+            <div class="alert alert-info mb-4">
+                <i class="fas fa-vote-yea"></i>
+                <p class="en mb-0">Interested in an <strong>Arabic language version</strong>? Let us know in your demo request!</p>
+                <p class="ar mb-0">هل تريد <strong>نسخة باللغة العربية</strong>؟ أخبرنا في طلب التجربة!</p>
+            </div>
+
+            <a href="#contact" class="btn btn-primary en">Express Your Interest</a>
+            <a href="#contact" class="btn btn-primary ar">أخبرنا باهتمامك</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-lg">
+            <p>&copy; 2026 Codexx - Portfolio Dashboard. <span class="en">All Rights Reserved</span><span class="ar">جميع الحقوق محفوظة</span></p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                <span class="en">Built by Codexx with</span>
+                <span class="ar">من تطوير كوديكس مع</span>
+                <i class="fas fa-heart" style="color: #ef4444;"></i>
+                <span class="en">for professionals</span>
+                <span class="ar">للمحترفين</span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language Toggle with localStorage
+        function toggleLanguage() {
+            const html = document.documentElement;
+            const currentLang = html.getAttribute('lang') || 'en';
+            const newLang = currentLang === 'en' ? 'ar' : 'en';
+            
+            html.setAttribute('lang', newLang);
+            if (newLang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+            } else {
+                html.removeAttribute('dir');
+            }
+            localStorage.setItem('preferredLanguage', newLang);
+        }
+
+        // Load saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const html = document.documentElement;
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            
+            html.setAttribute('lang', savedLang);
+            if (savedLang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+            } else {
+                html.removeAttribute('dir');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Fade in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .demo-box, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
